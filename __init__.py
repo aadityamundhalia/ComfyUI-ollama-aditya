@@ -161,10 +161,8 @@ Your task is to analyze this image visually and convert it into a "Vision-Langua
                 'options': {
                     'temperature': temperature,
                 },
+                'keep_alive': f"{keep_alive}s" if keep_alive > 0 else "0s",
             }
-
-            if keep_alive > 0:
-                payload['keep_alive'] = f"{keep_alive}s"
 
             response = requests.post(
                 f"{ollama_host}/api/chat",
